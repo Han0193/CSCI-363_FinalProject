@@ -1,9 +1,5 @@
 
 def read_fasta(file_path):
-    """
-    Reads a FASTA file and returns a list of dictionaries.
-    Each dictionary contains 'header' and 'sequence'.
-    """
     sequences = []
     current_seq = {"header": "", "sequence": ""}
     
@@ -18,7 +14,7 @@ def read_fasta(file_path):
                         sequences.append(current_seq)
                     current_seq = {"header": line[1:], "sequence": ""}
                 else:
-                    current_seq["sequence"] += line
+                    current_seq["sequence"] += line.replace(" ", "")
             if current_seq["header"]:
                 sequences.append(current_seq)
     except FileNotFoundError:
